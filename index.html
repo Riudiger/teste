@@ -1,0 +1,308 @@
+<body>
+<!-- SPLASH -->
+<div id="splash"><div class="sp-logo"><span class="sp-icon">📚</span><h1>MagicBooks</h1><p>Carregando mundos mágicos...</p><div class="sp-bar"><div class="sp-fill"></div></div></div></div>
+
+<!-- INTRO -->
+<div id="intro" class="screen hidden">
+  <div class="bg-l bg-sky"></div><div class="bg-l bg-stars"></div><div class="bg-l bg-forest"></div>
+  <div class="particles" id="particles"></div>
+  <div class="grass-wrap"><canvas id="grassCanvas"></canvas></div>
+  <div class="intro-body">
+    <div class="glow-ring"></div>
+    <span class="logo-icon">📚</span>
+    <h1 class="logo-title">MagicBooks</h1>
+    <p class="logo-sub">O universo de histórias da sua criança</p>
+    <button class="btn-enter" id="btnEnter">✨ Entrar no Mundo Mágico →</button>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="auth" class="screen hidden">
+  <div class="auth-wrap">
+    <div class="glass-card">
+      <div class="auth-logo"><span>📚</span> MagicBooks</div>
+      <!-- LOGIN -->
+      <div class="aform" id="fLogin">
+        <h2>Bem-vindo de volta!</h2><p class="sub">Continue sua aventura mágica</p>
+        <div class="fg"><input type="email" id="lEmail" placeholder="Seu e-mail" class="mi"/></div>
+        <div class="fg"><input type="password" id="lPass" placeholder="Sua senha" class="mi"/><span class="pw-eye" onclick="togglePw('lPass')">👁</span></div>
+        <div class="form-row"><label class="chk"><input type="checkbox" id="remMe"/> Lembrar</label><a href="#" class="link" id="lnkForgot">Esqueci a senha</a></div>
+        <button class="btn-p" id="btnLogin">Entrar</button>
+        <div class="divider"><span>ou</span></div>
+        <button class="btn-social" id="btnGoogle">🌐 Continuar com Google</button>
+        <p class="asw">Sem conta? <a href="#" id="lnkReg">Criar conta grátis</a></p>
+      </div>
+      <!-- REGISTER -->
+      <div class="aform hidden" id="fReg">
+        <h2>Criar Conta Mágica</h2><p class="sub">Comece hoje gratuitamente!</p>
+        <div class="fg"><input type="text" id="rName" placeholder="Seu nome completo" class="mi"/></div>
+        <div class="fg"><input type="email" id="rEmail" placeholder="Seu e-mail" class="mi"/></div>
+        <div class="fg"><input type="password" id="rPass" placeholder="Criar senha (mín. 6)" class="mi"/></div>
+        <div class="fg"><input type="password" id="rConf" placeholder="Confirmar senha" class="mi"/></div>
+        <button class="btn-p" id="btnReg">Criar Conta</button>
+        <p class="asw">Já tem conta? <a href="#" id="lnkLogin">Entrar</a></p>
+      </div>
+      <!-- FORGOT -->
+      <div class="aform hidden" id="fForgot">
+        <h2>Recuperar Senha</h2><p class="sub">Enviaremos um link de recuperação</p>
+        <div class="fg"><input type="email" id="fEmail" placeholder="Seu e-mail cadastrado" class="mi"/></div>
+        <button class="btn-p" id="btnForgot">Enviar Link de Recuperação</button>
+        <p class="asw"><a href="#" id="lnkBack">← Voltar ao login</a></p>
+      </div>
+      <div id="authMsg" class="amsg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILES -->
+<div id="profiles" class="screen hidden">
+  <div class="prof-content">
+    <h1 class="prof-title">Quem está lendo? 📚</h1>
+    <div class="prof-grid" id="profGrid"></div>
+    <button class="btn-add" id="btnAddProf">+ Adicionar Perfil</button>
+    <button class="btn-manage" onclick="logout()">🚪 Sair da Conta</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="screen hidden">
+  <nav class="mnav" id="mnav">
+    <div class="nav-logo">📚 MagicBooks</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="nav-link active" data-p="home">🏠 Início</a>
+      <a href="#" class="nav-link" data-p="library">📖 Biblioteca</a>
+      <a href="#" class="nav-link" data-p="achievements">🏆 Conquistas</a>
+      <a href="#" class="nav-link" data-p="parents">👨‍👩‍👧 Pais</a>
+      <a href="#" class="nav-link" data-p="admin">🛠️ Admin</a>
+    </div>
+    <div class="nav-r">
+      <div class="xp-badge">⭐ <span id="navXp">0</span> XP</div>
+      <div class="nav-av" id="navAv" onclick="showPage('settings')" title="Configurações do Perfil"></div>
+      <button class="nav-out" onclick="logout()">🚪 Sair</button>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+  <div class="drawer hidden" id="drawer">
+    <a href="#" data-p="home">🏠 Início</a>
+    <a href="#" data-p="library">📖 Biblioteca</a>
+    <a href="#" data-p="achievements">🏆 Conquistas</a>
+    <a href="#" data-p="parents">👨‍👩‍👧 Pais</a>
+    <a href="#" data-p="settings">⚙️ Configurações</a>
+    <a href="#" data-p="plans">💎 Planos</a>
+    <a href="#" data-p="admin">🛠️ Admin</a>
+    <a href="#" class="d-out" id="drawerOut">🚪 Sair da Conta</a>
+  </div>
+  <div class="pages">
+    <!-- HOME -->
+    <div class="page active" id="pg-home">
+      <div class="hero" id="hero">
+        <div class="hero-slides" id="hslides"></div>
+        <div class="hero-ov"></div>
+        <div class="hero-info" id="hinfo"></div>
+        <div class="hctrl"><button class="hpb" id="hprev">‹</button><div class="hdots" id="hdots"></div><button class="hpb" id="hnext">›</button></div>
+      </div>
+      <div class="sec"><div class="sec-hd"><h2>▶ Continuar Lendo</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carCont"></div></div>
+      <div class="sec"><div class="sec-hd"><h2>🔥 Mais Acessados</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carTrend"></div></div>
+      <div class="sec"><div class="sec-hd"><h2>✨ Novidades</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carNew"></div></div>
+      <div class="sec"><div class="sec-hd"><h2>🌙 Histórias para Dormir</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carBed"></div></div>
+      <div class="sec"><div class="sec-hd"><h2>⚔️ Aventuras Mágicas</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carAdv"></div></div>
+      <div class="sec"><div class="sec-hd"><h2>🎓 Educativos</h2><a href="#" class="see-all" onclick="showPage('library')">Ver todos</a></div><div class="carousel" id="carEdu"></div></div>
+    </div>
+    <!-- LIBRARY -->
+    <div class="page hidden" id="pg-library">
+      <div class="lib-hd"><h1>📚 Biblioteca Mágica</h1><input type="text" id="libSearch" placeholder="🔍 Buscar histórias..." class="search-in"/></div>
+      <div class="cat-tabs" id="catTabs">
+        <button class="ctab active" data-cat="all">Todos</button>
+        <button class="ctab" data-cat="adventure">Aventura</button>
+        <button class="ctab" data-cat="bedtime">Dormir</button>
+        <button class="ctab" data-cat="educational">Educativo</button>
+        <button class="ctab" data-cat="fantasy">Fantasia</button>
+        <button class="ctab" data-cat="animals">Animais</button>
+        <button class="ctab" data-cat="princess">Princesas</button>
+        <button class="ctab" data-cat="space">Espaço</button>
+        <button class="ctab" data-cat="heroes">Heróis</button>
+      </div>
+      <div class="bgrid" id="bgrid"></div>
+    </div>
+    <!-- ACHIEVEMENTS -->
+    <div class="page hidden" id="pg-achievements">
+      <div class="ach-hd"><h1>🏆 Conquistas</h1><div class="lv-card"><div class="lv-badge" id="lvBadge">Nível 1</div><div class="xp-bw"><div class="xp-bf" id="xpFill" style="width:0%"></div></div><span id="xpTxt">0 / 100 XP</span></div></div>
+      <div class="achgrid" id="achGrid"></div>
+      <div class="daily"><h2>⚡ Desafios do Dia</h2><div class="chlist" id="chList"></div></div>
+      <div class="ranking"><h2>🌟 Ranking Mágico</h2><div class="ranklist" id="rankList"></div></div>
+    </div>
+    <!-- PARENTS -->
+    <div class="page hidden" id="pg-parents">
+      <div class="par-hd"><h1>👨‍👩‍👧 Painel dos Pais</h1><p>Acompanhe o progresso da sua criança</p></div>
+      <div class="stats-grid">
+        <div class="scard"><div class="sic">📖</div><div><span class="sv" id="stBooks">0</span><span class="sl">Livros Abertos</span></div></div>
+        <div class="scard"><div class="sic">⏱️</div><div><span class="sv" id="stTime">0</span><span class="sl">Min de Leitura</span></div></div>
+        <div class="scard"><div class="sic">⭐</div><div><span class="sv" id="stXP">0</span><span class="sl">XP Total</span></div></div>
+        <div class="scard"><div class="sic">🏆</div><div><span class="sv" id="stAch">0</span><span class="sl">Conquistas</span></div></div>
+      </div>
+      <div class="par-ctrl">
+        <h2>⚙️ Controles Parentais</h2>
+        <div class="ctrl-row"><label>Limite diário de leitura</label><select class="msel" id="readLimit"><option value="0">Sem limite</option><option value="30">30 min</option><option value="60">1 hora</option><option value="90">1h 30min</option><option value="120">2 horas</option></select></div>
+        <div class="ctrl-row"><label>Faixa etária permitida</label><select class="msel" id="ageFilter"><option value="all">Todas as idades</option><option value="3">3-5 anos</option><option value="6">6-8 anos</option><option value="9">9-12 anos</option></select></div>
+        <div class="ctrl-row"><label>Notificações de progresso</label><label class="tgl"><input type="checkbox" id="notifTgl" checked/><span class="tsl"></span></label></div>
+        <div class="ctrl-row"><label>Relatório semanal por e-mail</label><label class="tgl"><input type="checkbox" id="reportTgl"/><span class="tsl"></span></label></div>
+        <button class="btn-p" style="margin-top:1rem;width:auto;padding:.8rem 2rem" onclick="saveParentCtrl()">💾 Salvar Configurações</button>
+      </div>
+      <div class="hist-sec"><h2>📋 Histórico de Leitura</h2><div id="histList"></div></div>
+    </div>
+    <!-- SETTINGS -->
+    <div class="page hidden" id="pg-settings">
+      <div class="set-hd"><button class="btn-back" onclick="showPage('home')">← Voltar</button><h1>⚙️ Configurações</h1></div>
+      <div class="setgrid">
+        <div class="setsec">
+          <h3>👤 Meu Perfil</h3>
+          <div class="av-pick" id="avPick"></div>
+          <div><label class="form-label">Nome de exibição</label><input type="text" id="sName" class="mi" placeholder="Seu nome"/></div>
+          <div><label class="form-label">E-mail da conta</label><input type="email" id="sEmail" class="mi" placeholder="Seu e-mail"/></div>
+          <div><label class="form-label">Nova senha <small style="opacity:.6">(deixe em branco para manter)</small></label><input type="password" id="sPass" class="mi" placeholder="Nova senha (mín. 6 caracteres)"/></div>
+          <div><label class="form-label">Confirmar nova senha</label><input type="password" id="sPassConf" class="mi" placeholder="Repita a nova senha"/></div>
+          <button class="btn-p" onclick="saveSettings()">💾 Salvar Alterações</button>
+          <div id="setMsg" class="amsg hidden"></div>
+        </div>
+        <div class="setsec">
+          <h3>🎨 Aparência</h3>
+          <div class="ctrl-row"><label>Tema da plataforma</label><div class="theme-btns"><button class="btn-th active" data-th="dark" onclick="setTheme('dark')">🌙 Escuro</button><button class="btn-th" data-th="light" onclick="setTheme('light')">☀️ Claro</button><button class="btn-th" data-th="night" onclick="setTheme('night')">🔴 Noturno</button></div></div>
+          <div class="ctrl-row"><label>Tamanho da fonte</label><div style="display:flex;align-items:center;gap:.5rem"><input type="range" min="14" max="24" value="16" id="fsRange" oninput="setFontSize(this.value)" style="width:100px"/><span id="fsVal">16px</span></div></div>
+          <div class="ctrl-row"><label>Som ambiente na leitura</label><label class="tgl"><input type="checkbox" id="ambTgl" checked/><span class="tsl"></span></label></div>
+          <div class="ctrl-row"><label>Notificações push</label><label class="tgl"><input type="checkbox" id="pushTgl" checked/><span class="tsl"></span></label></div>
+        </div>
+        <div class="setsec">
+          <h3>💎 Meu Plano</h3>
+          <div class="plan-card"><div class="plan-nm" id="curPlanNm">🌱 Gratuito</div><p id="curPlanDs" style="color:var(--txt2);font-size:.85rem;margin:.4rem 0 .9rem">Acesso limitado</p><button class="btn-plan primary" onclick="showPage('plans')">⬆️ Fazer Upgrade</button></div>
+        </div>
+        <div class="setsec">
+          <h3>🔐 Conta</h3>
+          <p style="color:var(--txt2);font-size:.85rem">Conectado como: <strong id="setUserEmail">—</strong></p>
+          <button class="btn-ol" onclick="switchProfile()">🔄 Trocar Perfil</button>
+          <button class="btn-ol" onclick="showPage('plans')">💎 Ver Planos</button>
+          <button class="btn-ol" onclick="clearHistory()">🗑️ Limpar Histórico</button>
+          <button class="btn-danger" onclick="logout()">🚪 Sair da Conta</button>
+        </div>
+      </div>
+    </div>
+    <!-- PLANS -->
+    <div class="page hidden" id="pg-plans">
+      <div class="plans-hd">
+        <button class="btn-back" onclick="showPage('settings')" style="margin-bottom:1rem">← Voltar</button>
+        <h1>💎 Escolha seu Plano</h1>
+        <p>Desbloqueie todo o universo mágico de histórias</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-box">
+          <div class="plan-icon">🌱</div><div class="plan-name">Grátis</div>
+          <div class="plan-price">R$ 0<span>/mês</span></div>
+          <div class="plan-desc">Perfeito para conhecer a plataforma</div>
+          <ul class="plan-feats"><li>5 livros gratuitos por mês</li><li>1 perfil infantil</li><li>Progresso salvo</li><li>Conquistas básicas</li></ul>
+          <button class="btn-plan secondary" id="btnPlanFree" onclick="selectPlan('free')">Plano Atual</button>
+        </div>
+        <div class="plan-box featured">
+          <div class="plan-badge">⭐ MAIS POPULAR</div>
+          <div class="plan-icon">✨</div><div class="plan-name">Premium</div>
+          <div class="plan-price">R$ 19,90<span>/mês</span></div>
+          <div class="plan-desc">Acesso completo para toda a família</div>
+          <ul class="plan-feats"><li>Biblioteca completa ilimitada</li><li>Até 4 perfis infantis</li><li>Leitor com música ambiente</li><li>Conquistas e ranking completo</li><li>Controle parental avançado</li><li>Funciona offline (PWA)</li></ul>
+          <button class="btn-plan primary" id="btnPlanPremium" onclick="selectPlan('premium')">Assinar Agora</button>
+        </div>
+        <div class="plan-box">
+          <div class="plan-icon">👑</div><div class="plan-name">Família</div>
+          <div class="plan-price">R$ 34,90<span>/mês</span></div>
+          <div class="plan-desc">Para famílias grandes que amam leitura</div>
+          <ul class="plan-feats"><li>Tudo do Premium</li><li>Até 8 perfis infantis</li><li>Relatórios semanais por e-mail</li><li>Suporte prioritário 24h</li><li>Acesso antecipado a novidades</li><li>Certificados de leitura</li></ul>
+          <button class="btn-plan primary" id="btnPlanFamily" onclick="selectPlan('family')">Assinar Agora</button>
+        </div>
+      </div>
+    </div>
+    <!-- ADMIN -->
+    <div class="page hidden" id="pg-admin">
+      <div class="adm-hd"><button class="btn-back" onclick="showPage('home')">← Voltar</button><h1>🛠️ Painel Admin</h1></div>
+      <div class="adm-stats">
+        <div class="scard"><div class="sic">👥</div><div><span class="sv" id="admUsers">—</span><span class="sl">Usuários</span></div></div>
+        <div class="scard"><div class="sic">📚</div><div><span class="sv" id="admBooks">—</span><span class="sl">Livros</span></div></div>
+        <div class="scard"><div class="sic">👁️</div><div><span class="sv" id="admOnline">—</span><span class="sl">Online Agora</span></div></div>
+        <div class="scard"><div class="sic">📈</div><div><span class="sv" id="admReads">—</span><span class="sl">Leituras Hoje</span></div></div>
+      </div>
+      <div class="adm-panels">
+        <div class="adm-panel">
+          <h3>📤 Publicar Novo eBook</h3>
+          <div class="fg"><label class="form-label">Título *</label><input type="text" id="upTitle" class="mi" placeholder="Ex: O Dragão Azul"/></div>
+          <div class="fg"><label class="form-label">Autor *</label><input type="text" id="upAuthor" class="mi" placeholder="Ex: Ana Souza"/></div>
+          <div class="fg"><label class="form-label">Categoria</label><select class="msel" id="upCat" style="width:100%"><option value="adventure">⚔️ Aventura</option><option value="bedtime">🌙 Dormir</option><option value="educational">🎓 Educativo</option><option value="fantasy">🧙 Fantasia</option><option value="animals">🦁 Animais</option><option value="princess">👸 Princesas</option><option value="space">🚀 Espaço</option><option value="heroes">🦸 Heróis</option></select></div>
+          <div class="fg"><label class="form-label">Descrição</label><textarea id="upDesc" class="mi" rows="3" placeholder="Breve descrição do livro..."></textarea></div>
+          <div class="fg"><label class="form-label">URL do PDF (opcional)</label><input type="url" id="upPdf" class="mi" placeholder="https://..."/></div>
+          <div class="fg"><label class="form-label">Emoji da capa</label>
+            <div class="av-row" id="upEmojiPick">
+              <span class="av-opt sel" data-em="📖">📖</span><span class="av-opt" data-em="🌲">🌲</span><span class="av-opt" data-em="🐉">🐉</span><span class="av-opt" data-em="🚀">🚀</span><span class="av-opt" data-em="👸">👸</span><span class="av-opt" data-em="🧚">🧚</span><span class="av-opt" data-em="🦁">🦁</span><span class="av-opt" data-em="🦸">🦸</span><span class="av-opt" data-em="🌙">🌙</span><span class="av-opt" data-em="⚔️">⚔️</span><span class="av-opt" data-em="🎓">🎓</span><span class="av-opt" data-em="🦄">🦄</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+            <div class="fg"><label class="form-label">Faixa Etária</label><select class="msel" id="upAge" style="width:100%"><option value="3">3-5 anos</option><option value="6">6-8 anos</option><option value="9">9-12 anos</option></select></div>
+            <div class="fg"><label class="form-label">Nº de Páginas</label><input type="number" id="upPages" class="mi" placeholder="Ex: 24" min="1"/></div>
+          </div>
+          <button class="btn-p" onclick="adminPublish()">📤 Publicar Livro</button>
+          <div id="upMsg" class="amsg hidden"></div>
+        </div>
+        <div class="adm-panel"><h3>📋 Livros Publicados</h3><div id="admBkList"></div></div>
+        <div class="adm-panel"><h3>👥 Usuários Recentes</h3><div id="admUsrList"></div></div>
+      </div>
+    </div>
+  </div><!-- /pages -->
+</div><!-- /app -->
+
+<!-- READER MODAL -->
+<div id="mdrdr" class="modal hidden">
+  <div class="rdr">
+    <div class="rdr-top">
+      <button class="rdr-btn" id="rdrClose">✕ Fechar</button>
+      <div class="rdr-title" id="rdrTitle">—</div>
+      <div class="rdr-ctrls">
+        <button class="rdr-btn" id="rdrFs" title="Tela cheia">⛶</button>
+        <button class="rdr-btn" id="rdrNight" title="Modo noturno">🌙</button>
+        <button class="rdr-btn" id="rdrFav" title="Favoritar">♡</button>
+      </div>
+    </div>
+    <div class="rdr-body">
+      <div class="rdr-pdf">
+        <button class="turn-btn prev-btn" id="rdrPrev">‹</button>
+        <div class="pdf-vw"><div class="bpage" id="bpContent"></div></div>
+        <button class="turn-btn next-btn" id="rdrNext">›</button>
+      </div>
+      <div class="rdr-prog">
+        <div class="rdr-pb"><div class="rdr-pf" id="rdrPf"></div></div>
+        <span class="rdr-pi" id="rdrPi">Página 1 de 1</span>
+      </div>
+    </div>
+    <audio id="ambAudio" loop><source src="https://assets.mixkit.co/music/preview/mixkit-forest-treasure-139.mp3" type="audio/mpeg"/></audio>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="mdDet" class="modal hidden">
+  <div class="det-wrap glass-card"><button class="mclose" id="detClose">✕</button><div class="det-body" id="detBody"></div></div>
+</div>
+
+<!-- ADD PROFILE MODAL -->
+<div id="mdProf" class="modal hidden">
+  <div class="mod-inner glass-card">
+    <button class="mclose" onclick="closeModal('mdProf')">✕</button>
+    <h2>➕ Novo Perfil</h2>
+    <div class="fg"><label class="form-label">Nome *</label><input type="text" id="npName" class="mi" placeholder="Ex: Sophia"/></div>
+    <div class="fg"><label class="form-label">Idade</label><input type="number" id="npAge" class="mi" placeholder="Ex: 7" min="1" max="18"/></div>
+    <div class="fg"><label class="form-label">Avatar</label>
+      <div class="av-row" id="npAvPick">
+        <span class="av-opt sel" data-av="👧">👧</span><span class="av-opt" data-av="👦">👦</span><span class="av-opt" data-av="🧙">🧙</span><span class="av-opt" data-av="🧝">🧝</span><span class="av-opt" data-av="🦄">🦄</span><span class="av-opt" data-av="🐉">🐉</span><span class="av-opt" data-av="🚀">🚀</span><span class="av-opt" data-av="🦸">🦸</span>
+      </div>
+    </div>
+    <button class="btn-p" onclick="saveNewProfile()">✅ Criar Perfil</button>
+    <div id="npMsg" class="amsg hidden"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+<!-- INSTALL BANNER -->
+<div id="installBar" class="install-bar hidden">📱 Instale o MagicBooks no seu celular!<button id="btnInstall">Instalar</button><button id="btnDismiss">✕</button></div>
